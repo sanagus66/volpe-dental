@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Carillas de Porcelana en Barcelona | Instituto Volpe</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,300,0,0" rel="stylesheet"/>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            "primary":                  "#745b21",
+            "primary-container":        "#b89a5a",
+            "primary-fixed":            "#ffdf9e",
+            "primary-fixed-dim":        "#e3c27e",
+            "inverse-primary":          "#e3c27e",
+            "on-primary":               "#ffffff",
+            "on-primary-container":     "#453200",
+            "on-primary-fixed":         "#261a00",
+            "on-primary-fixed-variant": "#5a430a",
+            "secondary":                "#5f5e5e",
+            "secondary-container":      "#e2dfde",
+            "secondary-fixed":          "#e5e2e1",
+            "secondary-fixed-dim":      "#c8c6c5",
+            "on-secondary":             "#ffffff",
+            "on-secondary-container":   "#636262",
+            "on-secondary-fixed":       "#1b1b1c",
+            "on-secondary-fixed-variant":"#474746",
+            "tertiary":                 "#675e46",
+            "tertiary-container":       "#a99d82",
+            "tertiary-fixed":           "#efe1c3",
+            "tertiary-fixed-dim":       "#d2c5a8",
+            "on-tertiary":              "#ffffff",
+            "on-tertiary-container":    "#3c3520",
+            "on-tertiary-fixed":        "#211b08",
+            "on-tertiary-fixed-variant":"#4f4630",
+            "surface":                  "#faf9f6",
+            "surface-dim":              "#dbdad7",
+            "surface-bright":           "#faf9f6",
+            "surface-tint":             "#745b21",
+            "surface-variant":          "#e3e2df",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low":    "#f4f3f0",
+            "surface-container":        "#efeeeb",
+            "surface-container-high":   "#e9e8e5",
+            "surface-container-highest":"#e3e2df",
+            "on-surface":               "#1a1c1a",
+            "on-surface-variant":       "#4d4639",
+            "inverse-surface":          "#2f312f",
+            "inverse-on-surface":       "#f2f1ee",
+            "background":               "#faf9f6",
+            "on-background":            "#1a1c1a",
+            "outline":                  "#7f7668",
+            "outline-variant":          "#d0c5b5",
+            "error":                    "#ba1a1a",
+            "error-container":          "#ffdad6",
+            "on-error":                 "#ffffff",
+            "on-error-container":       "#93000a",
+          },
+          borderRadius: {
+            "DEFAULT": "0.125rem",
+            "sm":      "0.125rem",
+            "md":      "0.25rem",
+            "lg":      "0.375rem",
+            "xl":      "0.5rem",
+            "full":    "9999px",
+          },
+          fontFamily: {
+            "headline": ["Noto Serif", "serif"],
+            "body":     ["Inter", "sans-serif"],
+            "label":    ["Inter", "sans-serif"],
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Material Symbols */
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    }
+    .icon-filled { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+
+    /* Base */
+    body { font-family: 'Inter', sans-serif; background: #faf9f6; color: #1a1c1a; }
+    h1, h2, h3, h4, h5 { font-family: 'Noto Serif', serif; }
+
+    /* Nav scroll effect */
+    .nav-scrolled { box-shadow: 0 1px 0 rgba(116,91,33,0.06); }
+
+    /* FAQ accordion */
+    details > summary { list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] .faq-icon { transform: rotate(180deg); }
+    .faq-icon { transition: transform 300ms ease; }
+
+    /* Before/After slider */
+    .ba-slider { position: relative; overflow: hidden; cursor: ew-resize; border-radius: 0.375rem; }
+    .ba-after { position: absolute; inset: 0; overflow: hidden; }
+    .ba-divider {
+      position: absolute; top: 0; bottom: 0; width: 3px;
+      background: #b89a5a; cursor: ew-resize; z-index: 10;
+      transform: translateX(-50%);
+    }
+    .ba-divider::before, .ba-divider::after {
+      content: ''; position: absolute; left: 50%; transform: translateX(-50%);
+      width: 36px; height: 36px; border-radius: 9999px;
+      background: #b89a5a; border: 2px solid #fff;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .ba-divider::before { top: 50%; transform: translate(-50%, -50%); }
+    .ba-handle {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 40px; height: 40px; border-radius: 9999px;
+      background: #b89a5a; border: 2px solid #fff;
+      display: flex; align-items: center; justify-content: center;
+      z-index: 11; cursor: ew-resize;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    }
+
+    /* Smooth fade-in on scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Ticker/marquee */
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .marquee-track { animation: marquee 22s linear infinite; }
+
+    /* Form bottom-border style override */
+    .field-input {
+      border: none;
+      border-bottom: 2px solid #d0c5b5;
+      background: #e9e8e5;
+      outline: none;
+      padding: 12px 0;
+      transition: border-color 0.2s;
+      width: 100%;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      color: #1a1c1a;
+    }
+    .field-input:focus { border-bottom-color: #745b21; }
+
+    /* Mobile hamburger */
+    #mobile-menu { display: none; }
+    #mobile-menu.open { display: flex; }
+  </style>
+</head>
+
+<body class="selection:bg-primary-fixed selection:text-on-primary-fixed">
+
+<!-- ═══════════════════════════════════════════════
+     NAV
+═══════════════════════════════════════════════ -->
+<nav id="topnav" class="fixed top-0 w-full z-50 transition-all duration-300 bg-surface/80 backdrop-blur-xl">
+  <div class="max-w-screen-xl mx-auto px-6 md:px-12 py-4 md:py-5 flex items-center justify-between">
+    <!-- Logo -->
+    <a href="#" class="font-headline text-lg md:text-xl tracking-widest text-on-surface">INSTITUTO VOLPE</a>
+
+    <!-- Desktop links -->
+    <div class="hidden lg:flex items-center gap-10">
+      <a href="#metodo" class="font-headline text-sm tracking-tight text-on-surface/70 hover:text-on-surface transition-opacity duration-200">El Método</a>
+      <a href="#resultados" class="font-headline text-sm tracking-tight text-on-surface/70 hover:text-on-surface transition-opacity duration-200">Resultados</a>
+      <a href="#doctora" class="font-headline text-sm tracking-tight text-on-surface/70 hover:text-on-surface transition-opacity duration-200">Dra. Volpe</a>
+      <a href="#testimonios" class="font-headline text-sm tracking-tight text-on-surface/70 hover:text-on-surface transition-opacity duration-200">Testimonios</a>
+    </div>
+
+    <!-- CTA + hamburger -->
+    <div class="flex items-center gap-4">
+      <a href="#contacto" class="hidden sm:inline-flex items-center gap-2 bg-gradient-to-r from-primary to-primary-container text-on-primary px-5 py-2.5 rounded-lg text-xs font-semibold tracking-widest uppercase hover:opacity-90 transition-all duration-200">
+        Solicitar Cita
+      </a>
+      <button id="hamburger" aria-label="Menú" class="lg:hidden text-on-surface p-1">
+        <span class="material-symbols-outlined">menu</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="flex-col gap-0 bg-surface-container-lowest border-t border-outline-variant/20 px-6 pb-6 pt-4 lg:hidden">
+    <a href="#metodo"      class="py-3 text-sm font-label tracking-wide border-b border-outline-variant/20 text-on-surface/70" onclick="closeMenu()">El Método</a>
+    <a href="#resultados"  class="py-3 text-sm font-label tracking-wide border-b border-outline-variant/20 text-on-surface/70" onclick="closeMenu()">Resultados</a>
+    <a href="#doctora"     class="py-3 text-sm font-label tracking-wide border-b border-outline-variant/20 text-on-surface/70" onclick="closeMenu()">Dra. Volpe</a>
+    <a href="#testimonios" class="py-3 text-sm font-label tracking-wide border-b border-outline-variant/20 text-on-surface/70" onclick="closeMenu()">Testimonios</a>
+    <a href="#contacto"    class="mt-4 bg-primary text-on-primary py-3 text-center text-xs font-semibold tracking-widest uppercase rounded-lg" onclick="closeMenu()">Solicitar Cita</a>
+  </div>
+</nav>
+
+
+<!-- ═══════════════════════════════════════════════
+     HERO
+═══════════════════════════════════════════════ -->
+<section class="relative min-h-screen flex items-end md:items-center overflow-hidden">
+  <!-- Background image -->
+  <div class="absolute inset-0 z-0">
+    <img
+      src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxNUVW-s_fLRTLgGAvkRVPH_SgfPVr-kTQVFBao6CaxcvWzfYFzSPz-wrpCMI2FxgZSNTBGq-a8NeaeOrgmC0Q8s9D5iVYEUElsb-P83sFDti4SzkVifd6SGc-BswhxlcxI8iIBZd_MtDPf_jQzBJ_EE2qlT1PZsqmR9dMg_aa3sRME-RuOLvL8XpHYTO8wcj9bmziWxWs9wGV8Ocuge3fdI4ZGlc0N2mzSZjlnILjI74lYungqaioncqPLu8IxIPsLvr81GcAy1k"
+      alt="Sonrisa perfecta y natural" class="w-full h-full object-cover object-center"
+    />
+    <!-- Desktop: gradient left; Mobile: gradient bottom -->
+    <div class="absolute inset-0 bg-gradient-to-b from-background/20 via-background/30 to-background md:bg-gradient-to-r md:from-background md:via-background/60 md:to-transparent"></div>
+  </div>
+
+  <!-- Content -->
+  <div class="relative z-10 w-full px-6 md:px-12 lg:px-24 pb-20 md:pb-0 pt-32 md:pt-0 max-w-screen-xl mx-auto">
+    <div class="max-w-xl md:max-w-2xl">
+      <span class="reveal inline-block mb-4 text-primary tracking-[0.25em] font-semibold text-xs uppercase font-label">
+        Estética Dental de Autor · Barcelona
+      </span>
+      <h1 class="reveal text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-headline text-on-surface leading-[1.05] tracking-tight mb-6 md:mb-8" style="transition-delay:0.1s">
+        Carillas de<br/>Porcelana<br/><span class="italic text-primary">en Barcelona</span>
+      </h1>
+      <p class="reveal text-base md:text-xl text-on-surface-variant max-w-md leading-relaxed font-light mb-8 md:mb-10" style="transition-delay:0.2s">
+        La excelencia de tu sonrisa natural. Redescubre la armonía facial a través de nuestra técnica exclusiva de micro-carillas.
+      </p>
+      <div class="reveal flex flex-col sm:flex-row gap-3 sm:gap-4" style="transition-delay:0.3s">
+        <a href="#contacto" class="bg-primary text-on-primary px-8 py-4 rounded-lg font-semibold text-xs tracking-widest uppercase text-center hover:bg-primary-container transition-colors duration-300 cursor-pointer">
+          Solicita tu valoración
+        </a>
+        <a href="#resultados" class="bg-surface-container-highest/80 backdrop-blur-md text-on-surface px-8 py-4 rounded-lg font-semibold text-xs tracking-widest uppercase text-center hover:bg-surface-container-high transition-colors duration-300 cursor-pointer">
+          Ver resultados
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 hidden md:flex flex-col items-center gap-2 opacity-50">
+    <span class="text-[10px] tracking-widest uppercase font-label text-on-surface-variant">Descubrir</span>
+    <span class="material-symbols-outlined text-on-surface-variant text-sm animate-bounce">keyboard_arrow_down</span>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     STATS TICKER
+═══════════════════════════════════════════════ -->
+<div class="bg-primary overflow-hidden py-4">
+  <div class="flex marquee-track whitespace-nowrap select-none" style="width: max-content">
+    <!-- duplicated for seamless loop -->
+    <span class="inline-flex items-center gap-3 px-10 text-on-primary text-xs tracking-[0.2em] uppercase font-label">
+      <span class="material-symbols-outlined text-sm icon-filled">star</span> 5000+ Carillas colocadas
+    </span>
+    <span class="inline-flex items-center gap-3 px-10 text-on-primary text-xs tracking-[0.2em] uppercase font-label">
+      <span class="material-symbols-outlined text-sm icon-filled">verified</span> 28+ Años de trayectoria
+    </span>
+    <span class="inline-flex items-center gap-3 px-10 text-on-primary text-xs tracking-[0.2em] uppercase font-label">
+      <span class="material-symbols-outlined text-sm icon-filled">sentiment_satisfied</span> +99% Pacientes satisfechos
+    </span>
+    <span class="inline-flex items-center gap-3 px-10 text-on-primary text-xs tracking-[0.2em] uppercase font-label">
+      <span class="material-symbols-outlined text-sm icon-filled">workspace_premium</span> Técnica micro-invasiva
+    </span>
+    <span class="inline-flex items-center gap-3 px-10 text-on-primary text-xs tracking-[0.2em] uppercase font-label">
+      <span class="material-symbols-outlined text-sm icon-filled">star</span> 5000+ Carillas colocadas
+    </span>
+    <span class="inline-flex items-center gap-3 px-10 text-on-primary text-xs tracking-[0.2em] uppercase font-label">
+      <span class="material-symbols-outlined text-sm icon-filled">verified</span> 28+ Años de trayectoria
+    </span>
+    <span class="inline-flex items-center gap-3 px-10 text-on-primary text-xs tracking-[0.2em] uppercase font-label">
+      <span class="material-symbols-outlined text-sm icon-filled">sentiment_satisfied</span> +99% Pacientes satisfechos
+    </span>
+    <span class="inline-flex items-center gap-3 px-10 text-on-primary text-xs tracking-[0.2em] uppercase font-label">
+      <span class="material-symbols-outlined text-sm icon-filled">workspace_premium</span> Técnica micro-invasiva
+    </span>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════
+     EL MÉTODO VOLPE
+═══════════════════════════════════════════════ -->
+<section id="metodo" class="py-24 md:py-36 px-6 md:px-12 bg-surface">
+  <div class="max-w-screen-xl mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-28 items-center">
+
+      <!-- Text side -->
+      <div class="space-y-10 reveal">
+        <div class="space-y-4">
+          <span class="text-primary tracking-[0.2em] font-semibold text-xs uppercase font-label">La Técnica</span>
+          <h2 class="text-4xl md:text-5xl leading-tight">
+            El Método Volpe:<br/><span class="italic text-primary">Precisión Invisible</span>
+          </h2>
+          <div class="h-px w-20 bg-primary-container mt-4"></div>
+        </div>
+        <p class="text-base md:text-lg text-on-surface-variant leading-relaxed font-light">
+          Nuestra técnica se basa en la preservación máxima del esmalte dental. No somos una clínica de producción en masa; somos un estudio de diseño dental donde cada carilla es esculpida para reflejar la personalidad del paciente.
+        </p>
+
+        <!-- Feature grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div class="p-7 bg-surface-container-low rounded-xl space-y-3">
+            <span class="material-symbols-outlined text-primary text-3xl">auto_awesome</span>
+            <h3 class="text-base font-headline">Micro-invasivo</h3>
+            <p class="text-sm text-on-surface-variant leading-relaxed">Preservamos la estructura natural del diente mediante tecnología de fresado de alta precisión.</p>
+          </div>
+          <div class="p-7 bg-surface-container-low rounded-xl space-y-3">
+            <span class="material-symbols-outlined text-primary text-3xl">palette</span>
+            <h3 class="text-base font-headline">Tono Orgánico</h3>
+            <p class="text-sm text-on-surface-variant leading-relaxed">Evitamos el blanco artificial. Buscamos la translucidez y el brillo de un diente joven natural.</p>
+          </div>
+          <div class="p-7 bg-surface-container-low rounded-xl space-y-3">
+            <span class="material-symbols-outlined text-primary text-3xl">flare</span>
+            <h3 class="text-base font-headline">Diseño Digital 3D</h3>
+            <p class="text-sm text-on-surface-variant leading-relaxed">Visualización precisa antes de cualquier intervención para que apruebes tu sonrisa ideal.</p>
+          </div>
+          <div class="p-7 bg-surface-container-low rounded-xl space-y-3">
+            <span class="material-symbols-outlined text-primary text-3xl">spa</span>
+            <h3 class="text-base font-headline">Ritual de Confort</h3>
+            <p class="text-sm text-on-surface-variant leading-relaxed">Una experiencia sensorial diseñada para que el proceso sea cómodo y tranquilo.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Image side -->
+      <div class="relative reveal" style="transition-delay:0.15s">
+        <div class="absolute -top-8 -right-8 w-full h-full bg-surface-container-high -z-0 rounded-xl hidden md:block"></div>
+        <img
+          src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAKO7rYBoDa1W5rBeuiVSwrvPDhrW3FcclQK4SvFLKj8oBCizIUUeq89Yk5grhv_P2qqgWPZB57ubOJOGaUhi1JBsBDnJM_sysGufIfLZPVVJJTUFBi7VGbQXQam6DP01fMW64TY1URd2RC44ytBQzWwDFpaMhryy5AZmAftTrWu7DbQ73yhTPeB9nl-TF5XVh82EhBdQPMWjwFw5Nw08Tvmqb7kF2oY4vkfeDdvSqpo_NBMZdSF_zDNIumTxX5hyIdTRLWOtV8OY"
+          alt="Laboratorio dental de arte en porcelana"
+          class="relative z-10 w-full aspect-[4/5] object-cover rounded-xl shadow-2xl"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     BEFORE / AFTER GALLERY
+═══════════════════════════════════════════════ -->
+<section id="resultados" class="py-24 md:py-36 bg-surface-container-low">
+  <div class="max-w-screen-2xl mx-auto px-6 md:px-12">
+    <!-- Header -->
+    <div class="text-center mb-16 md:mb-20 reveal">
+      <span class="text-primary tracking-[0.2em] font-semibold text-xs uppercase font-label">Casos Clínicos</span>
+      <h2 class="text-4xl md:text-6xl mt-3 mb-4">Resultados Reales</h2>
+      <p class="text-on-surface-variant max-w-xl mx-auto text-base md:text-lg leading-relaxed">
+        Transformaciones que respetan la identidad de cada rostro. Sin filtros, sin artificios.
+      </p>
+    </div>
+
+    <!-- Cards grid -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10">
+
+      <!-- Case 1 -->
+      <div class="space-y-5 group reveal">
+        <div class="overflow-hidden rounded-xl aspect-[4/3] relative">
+          <img
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7czxw-oieGhUyhaqwE2lY-2n6Y-AugPy9HVka93MB56NPyFiOjNIEeAIs5zFWgrk1sNgr-4JVaUPB8K03-l5p8ZMxA2jroEWF5EL0N0zQhXMOfv06m8vO5UMO9pD5iQt8R2Smug1JqqlQRe_8hSEIBXyPxWJJATTW_7Cn568Qi3eMkhG1FNe6WLVzbLoq-coExS4ushOiA3j6wIMyLCCuSIVQG9F9SSHORM6zzw99zGsdZ_2yc_0QHZ_81Ebhiw_igD2-ME1vnu8"
+            alt="Caso clínico 041 – Armonía y Simetría"
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+          />
+          <div class="absolute bottom-4 left-4 bg-background/80 backdrop-blur-sm px-4 py-1.5 text-[10px] uppercase tracking-widest font-semibold rounded-sm">
+            Caso Clínico 041
+          </div>
+        </div>
+        <div class="px-1 space-y-1">
+          <h4 class="text-xl italic font-headline">Armonía y Simetría</h4>
+          <p class="text-sm text-on-surface-variant leading-relaxed">Cierre de diastemas y corrección de bordes incisales.</p>
+        </div>
+      </div>
+
+      <!-- Case 2 -->
+      <div class="space-y-5 group reveal" style="transition-delay:0.1s">
+        <div class="overflow-hidden rounded-xl aspect-[4/3] relative">
+          <img
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyCxdgzwaqMaUDoTLVEWqiEH5KQfssnRAzItaI6itrYS2nS-afIpzDlfSSrNTIJWUUkcOxWrBX9XELw7xx5AQYG0j9PXkB_0DH503oFafX3AUh78nTGQHGYy0DYScIYxxaNtahitlL52_8KaSrQBdFScXkKzR_cy_lRXWdtYQ6GZeWzqMv-KrXQ58v4Z2W8XLH1IA7VSc6ENnP5Jon34BVSxLadd5f5kbviUYpsVE6ScCEVehH5VxHfNLvNL9zFhLZbnnu2c9Mbco"
+            alt="Caso clínico 028 – Restauración de Brillo"
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+          />
+          <div class="absolute bottom-4 left-4 bg-background/80 backdrop-blur-sm px-4 py-1.5 text-[10px] uppercase tracking-widest font-semibold rounded-sm">
+            Caso Clínico 028
+          </div>
+        </div>
+        <div class="px-1 space-y-1">
+          <h4 class="text-xl italic font-headline">Restauración de Brillo</h4>
+          <p class="text-sm text-on-surface-variant leading-relaxed">Rejuvenecimiento de la sonrisa mediante carillas ultrafinas.</p>
+        </div>
+      </div>
+
+      <!-- Case 3 -->
+      <div class="space-y-5 group reveal" style="transition-delay:0.2s">
+        <div class="overflow-hidden rounded-xl aspect-[4/3] relative">
+          <img
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDj3pEt_JmY8DuDQmn4EoBkpBbUU9EtlYUzB1uE5N8RdwlgWCnwoa6PI34j7vk6tfClUaR8DKnD2ijmzDpb9W_LDs9FLgu9HkqKEKCVC0KHmNF0LiAT3Wzw4N1lChT94zMm4rTX7yfKVtpoKYKV1q7pubC8DgqhJbqfUU1-DnUaAp4FN1lXsAcXjLsr4yn4iNcS-bnDP8nhrQpsriVQ_wiMQ8famp6A1UTOSYtbdAAzkroexsWtOzCV85sxK1yHqig9LN3E2cvJ84A"
+            alt="Caso clínico 102 – Alineación Natural"
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+          />
+          <div class="absolute bottom-4 left-4 bg-background/80 backdrop-blur-sm px-4 py-1.5 text-[10px] uppercase tracking-widest font-semibold rounded-sm">
+            Caso Clínico 102
+          </div>
+        </div>
+        <div class="px-1 space-y-1">
+          <h4 class="text-xl italic font-headline">Alineación Natural</h4>
+          <p class="text-sm text-on-surface-variant leading-relaxed">Alternativa estética a la ortodoncia en casos seleccionados.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Before/After interactive slider -->
+    <div class="mt-20 md:mt-28 reveal">
+      <div class="text-center mb-10">
+        <h3 class="text-2xl md:text-3xl font-headline italic">Antes &amp; Después — Caso Destacado</h3>
+        <p class="text-xs text-on-surface-variant mt-2 tracking-wider uppercase font-label">Desliza para comparar</p>
+      </div>
+      <div class="max-w-2xl mx-auto">
+        <div class="ba-slider aspect-[16/9] select-none" id="ba-slider">
+          <!-- Before (full width background) -->
+          <img
+            id="ba-before"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCg4az9sMx8Aw1KqpZ7t1doUynZ5is20oGJnGPaF7aym6ELKbcYU2m4-6Ks3-G5L3OTyypEQ98xzlrOrMjL-jYSh1S9fvHbBmV47tmWE4I3t4hi8NbglKwP6GDnRkpZK3cNcCIltaU2y1L-kqvaEhAvYpiIqTyGEjWfRs8Jmibig6B_V3bEVUtKHqFSH-Gwhkw7-mWj8kod276XDsuThu1b6HiQ0eqRtHZvwlEN4SEwt8hb983z5Plo5w-FH4QkL23sciuSPJN4-E4"
+            alt="Antes del tratamiento"
+            class="w-full h-full object-cover grayscale"
+          />
+          <!-- After (clipped) -->
+          <div class="ba-after" id="ba-after-wrap" style="clip-path: inset(0 50% 0 0)">
+            <img
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuAeZsx1EYygkq7vJM82NnYZF23u60jlTwXW0t8tJhjg8Trr8mhf5EOP9wyRY3eqvq32IvwajsJP-42J2ZXW9PxWzaUHcLssEdzzTrRhEE57wi5ma5R0BK7gYpGkqf03u0u_l1sb_ltsgPM2pEaXtfsgv3KULq-1cH1G76JFApSLUvMGQSbAaXdYNA_PYKgK_D6PMaFy0sWfce6ojcjqz3kr1PVAIKkIWfyUdmz9zrH0Pci8ytsay2vEg9npVc9zKWU799dWxlSwO1E"
+              alt="Después del tratamiento"
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <!-- Divider line -->
+          <div class="ba-divider" id="ba-divider" style="left: 50%"></div>
+          <!-- Handle circle -->
+          <div class="ba-handle" id="ba-handle">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M8 12l-4-4 4-4M16 12l4-4-4-4M8 20l-4-4 4-4M16 20l4-4-4-4" stroke="#453200" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <!-- Labels -->
+          <div class="absolute top-4 left-4 bg-surface-container-lowest/80 backdrop-blur-sm px-3 py-1 text-[10px] tracking-widest uppercase font-label font-semibold rounded-sm">Antes</div>
+          <div class="absolute top-4 right-4 bg-primary/90 text-on-primary px-3 py-1 text-[10px] tracking-widest uppercase font-label font-semibold rounded-sm">Después</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     DRA. CECILIA VOLPE
+═══════════════════════════════════════════════ -->
+<section id="doctora" class="py-24 md:py-36 px-6 md:px-12 bg-surface-container-lowest overflow-hidden">
+  <div class="max-w-screen-xl mx-auto">
+    <div class="flex flex-col lg:flex-row gap-16 lg:gap-24 items-center">
+
+      <!-- Photo -->
+      <div class="w-full lg:w-5/12 relative reveal">
+        <div class="aspect-[4/5] rounded-xl overflow-hidden relative z-10">
+          <img
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuB03402fbzknx1u5l5BIyQYSwjLqokTJHXsnYbPTYeSgoQ3xg3DfgSPSaYBr3CpQ3W2pUwWhhuaeOJiwOOm99bet6_dGMwBc9icWeiFxIqSxDinToWxG9WE_MNxpqrIpeGc0k0ZqMFc5fRi09t2mM7BjLqO99dYlWB-DC7iOhkb8Xztrc4CbGnASScTd9cv-YmmDCi587TCd_9e-Pjm7su1HpXEBBJ4BWAK5XpU58ElvYnvNUowhp1Gju9tTqdsvGvgFsu4UgNZ7xc"
+            alt="Dra. Cecilia Volpe – Directora Médica"
+            class="w-full h-full object-cover object-top"
+          />
+        </div>
+        <!-- Ambient glow -->
+        <div class="absolute -bottom-10 -left-10 w-72 h-72 bg-primary-container/20 rounded-full blur-3xl -z-0 pointer-events-none"></div>
+        <!-- Offset background block -->
+        <div class="absolute -bottom-6 -right-6 w-2/3 h-1/2 bg-surface-container-low rounded-xl -z-0 hidden md:block"></div>
+      </div>
+
+      <!-- Bio -->
+      <div class="w-full lg:w-7/12 space-y-7 reveal" style="transition-delay:0.15s">
+        <span class="text-primary font-semibold tracking-widest uppercase text-xs font-label">Dirección Médica</span>
+        <h2 class="text-4xl md:text-5xl leading-tight">Dra. Cecilia Volpe</h2>
+        <p class="text-lg md:text-xl font-headline italic text-on-surface-variant leading-relaxed">
+          "Mi misión es crear sonrisas que no parezcan de dentista, sino que parezcan tuyas."
+        </p>
+        <div class="space-y-4 text-on-surface-variant leading-relaxed font-light text-base">
+          <p>Con más de 28 años de experiencia internacional y formación en los centros más prestigiosos de Europa, la Dra. Volpe ha liderado la revolución de la estética dental mínimamente invasiva en Barcelona.</p>
+          <p>Su enfoque combina la precisión clínica con una sensibilidad artística única, asegurando que cada tratamiento de carillas sea una pieza de arte personalizada para el rostro del paciente.</p>
+        </div>
+
+        <!-- Stats -->
+        <div class="flex gap-12 pt-4">
+          <div>
+            <div class="text-3xl md:text-4xl font-headline text-primary">28+</div>
+            <div class="text-[10px] uppercase tracking-wider text-on-surface-variant font-semibold mt-1 font-label">Años de Trayectoria</div>
+          </div>
+          <div>
+            <div class="text-3xl md:text-4xl font-headline text-primary">5.000+</div>
+            <div class="text-[10px] uppercase tracking-wider text-on-surface-variant font-semibold mt-1 font-label">Carillas Colocadas</div>
+          </div>
+          <div>
+            <div class="text-3xl md:text-4xl font-headline text-primary">15+</div>
+            <div class="text-[10px] uppercase tracking-wider text-on-surface-variant font-semibold mt-1 font-label">Países de Formación</div>
+          </div>
+        </div>
+
+        <div>
+          <a href="#contacto" class="inline-block bg-primary text-on-primary px-8 py-4 rounded-lg text-xs font-semibold tracking-widest uppercase hover:bg-primary-container transition-colors duration-300 cursor-pointer">
+            Reservar consulta
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     TESTIMONIOS
+═══════════════════════════════════════════════ -->
+<section id="testimonios" class="py-24 md:py-36 px-6 md:px-12 bg-surface-container">
+  <div class="max-w-screen-xl mx-auto">
+    <div class="text-center mb-16 reveal">
+      <span class="text-primary tracking-[0.2em] font-semibold text-xs uppercase font-label">Pacientes</span>
+      <h2 class="text-4xl md:text-5xl mt-3 italic font-headline">Experiencias reales</h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+
+      <!-- Testimonial 1 -->
+      <div class="bg-surface p-8 md:p-10 rounded-xl space-y-5 flex flex-col reveal">
+        <div class="flex gap-0.5">
+          <span class="material-symbols-outlined icon-filled text-primary text-base">star</span>
+          <span class="material-symbols-outlined icon-filled text-primary text-base">star</span>
+          <span class="material-symbols-outlined icon-filled text-primary text-base">star</span>
+          <span class="material-symbols-outlined icon-filled text-primary text-base">star</span>
+          <span class="material-symbols-outlined icon-filled text-primary text-base">star</span>
+        </div>
+        <p class="text-base md:text-lg leading-relaxed flex-grow font-light">
+          "Buscaba algo natural y discreto. Nadie nota que llevo carillas, solo me dicen que me ven más radiante. La atención es impecable."
+        </p>
+        <div>
+          <p class="font-semibold text-on-surface text-sm">Elena R.</p>
+          <p class="text-[10px] text-on-surface-variant uppercase tracking-widest font-label">Barcelona</p>
+        </div>
+      </div>
+
+      <!-- Testimonial 2 -->
+      <div class="bg-surface p-8 md:p-10 rounded-xl space-y-5 flex flex-col reveal" style="transition-delay:0.1s">
+        <div class="flex gap-0.5">
+          <span class="material-symbols-outlined icon-filled text-primary text-base">star</span>
+          <span class="material-symbols-outlined icon-filled text-primary text-base">star</span>
+          <span class="material-symbols-outlined icon-filled text-primary text-base">star</span>
+          <span class="material-symbols-outlined icon-filled text-primary text-base">star</span>
+          <span class="material-symbols-outlined icon-filled text-primary text-base">star</span>
+        </div>
+        <p class="text-base md:text-lg leading-relaxed flex-grow font-light">
+          "El proceso fue mucho más rápido y menos molesto de lo que imaginaba. La Dra. Volpe es una verdadera artista de la porcelana."
+        </p>
+        <div>
+          <p class="font-semibold text-on-surface text-sm">Marc S.</p>
+          <p class="text-[10px] text-on-surface-variant uppercase tracking-widest font-label">Girona</p>
+        </div>
+      </div>
+
+      <!-- Testimonial 3 -->
+      <div class="bg-surface p-8 md:p-10 rounded-xl space-y-5 flex flex-col reveal" style="transition-delay:0.2s">
+        <div class="flex gap-0.5">
+          <span class="material-symbols-outlined icon-filled text-primary text-base">star</span>
+          <span class="material-symbols-outlined icon-filled text-primary text-base">star</span>
+          <span class="material-symbols-outlined icon-filled text-primary text-base">star</span>
+          <span class="material-symbols-outlined icon-filled text-primary text-base">star</span>
+          <span class="material-symbols-outlined icon-filled text-primary text-base">star</span>
+        </div>
+        <p class="text-base md:text-lg leading-relaxed flex-grow font-light">
+          "Un cambio total de confianza. Mi sonrisa ahora coincide con cómo me siento por dentro. Eternamente agradecida."
+        </p>
+        <div>
+          <p class="font-semibold text-on-surface text-sm">Carla M.</p>
+          <p class="text-[10px] text-on-surface-variant uppercase tracking-widest font-label">Sant Cugat</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     PROCESO EN PASOS
+═══════════════════════════════════════════════ -->
+<section class="py-24 md:py-36 px-6 md:px-12 bg-surface">
+  <div class="max-w-screen-xl mx-auto">
+    <div class="text-center mb-16 reveal">
+      <span class="text-primary tracking-[0.2em] font-semibold text-xs uppercase font-label">Tu transformación</span>
+      <h2 class="text-4xl md:text-5xl mt-3 mb-4">El proceso, paso a paso</h2>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-10 md:gap-6">
+      <div class="text-center space-y-4 reveal">
+        <div class="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mx-auto">
+          <span class="font-headline text-2xl text-primary font-bold">01</span>
+        </div>
+        <h3 class="font-headline text-lg">Consulta Inicial</h3>
+        <p class="text-sm text-on-surface-variant leading-relaxed">Evaluación completa y análisis de tu sonrisa ideal mediante fotografía facial.</p>
+      </div>
+      <div class="text-center space-y-4 reveal" style="transition-delay:0.1s">
+        <div class="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mx-auto">
+          <span class="font-headline text-2xl text-primary font-bold">02</span>
+        </div>
+        <h3 class="font-headline text-lg">Diseño Digital</h3>
+        <p class="text-sm text-on-surface-variant leading-relaxed">Visualización 3D de tu nueva sonrisa. Apruebas antes de que se fabriquen las carillas.</p>
+      </div>
+      <div class="text-center space-y-4 reveal" style="transition-delay:0.2s">
+        <div class="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mx-auto">
+          <span class="font-headline text-2xl text-primary font-bold">03</span>
+        </div>
+        <h3 class="font-headline text-lg">Fabricación Artesanal</h3>
+        <p class="text-sm text-on-surface-variant leading-relaxed">Porcelana de grado médico tallada por nuestro ceramista exclusivo en Barcelona.</p>
+      </div>
+      <div class="text-center space-y-4 reveal" style="transition-delay:0.3s">
+        <div class="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mx-auto">
+          <span class="font-headline text-2xl text-primary font-bold">04</span>
+        </div>
+        <h3 class="font-headline text-lg">Colocación Final</h3>
+        <p class="text-sm text-on-surface-variant leading-relaxed">Cementado de precisión y ajuste final para una sonrisa que durará 15–20 años.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     FORMULARIO DE CONTACTO
+═══════════════════════════════════════════════ -->
+<section id="contacto" class="py-24 md:py-36 px-6 md:px-12 bg-surface-container-lowest">
+  <div class="max-w-4xl mx-auto reveal">
+    <div class="text-center mb-12 md:mb-16">
+      <span class="text-primary tracking-[0.2em] font-semibold text-xs uppercase font-label">Sin compromiso</span>
+      <h2 class="text-4xl md:text-5xl mt-3 mb-4 leading-tight">Solicita tu valoración<br/><span class="italic">gratuita</span></h2>
+      <p class="text-on-surface-variant max-w-lg mx-auto text-base leading-relaxed">El primer paso hacia tu nueva sonrisa comienza con una conversación privada.</p>
+    </div>
+
+    <form id="contact-form" class="grid grid-cols-1 md:grid-cols-2 gap-8" onsubmit="handleSubmit(event)">
+      <div class="space-y-2">
+        <label class="text-[10px] uppercase tracking-widest font-semibold text-on-surface-variant font-label" for="nombre">Nombre Completo</label>
+        <input id="nombre" name="nombre" type="text" required placeholder="Ej. Ana García" class="field-input"/>
+      </div>
+      <div class="space-y-2">
+        <label class="text-[10px] uppercase tracking-widest font-semibold text-on-surface-variant font-label" for="email">Email</label>
+        <input id="email" name="email" type="email" required placeholder="ana@ejemplo.com" class="field-input"/>
+      </div>
+      <div class="space-y-2">
+        <label class="text-[10px] uppercase tracking-widest font-semibold text-on-surface-variant font-label" for="telefono">Teléfono</label>
+        <input id="telefono" name="telefono" type="tel" placeholder="+34 600 000 000" class="field-input"/>
+      </div>
+      <div class="space-y-2">
+        <label class="text-[10px] uppercase tracking-widest font-semibold text-on-surface-variant font-label" for="servicio">Motivo de consulta</label>
+        <select id="servicio" name="servicio" class="field-input appearance-none cursor-pointer">
+          <option>Diseño de Sonrisa</option>
+          <option>Carillas de Porcelana</option>
+          <option>Blanqueamiento</option>
+          <option>Ortodoncia Invisible</option>
+          <option>Otros tratamientos</option>
+        </select>
+      </div>
+      <div class="md:col-span-2 space-y-2">
+        <label class="text-[10px] uppercase tracking-widest font-semibold text-on-surface-variant font-label" for="mensaje">Mensaje (Opcional)</label>
+        <textarea id="mensaje" name="mensaje" rows="3" placeholder="Cuéntanos brevemente qué te gustaría mejorar..." class="field-input resize-none"></textarea>
+      </div>
+      <div class="md:col-span-2 flex flex-col items-center gap-4 mt-4">
+        <button type="submit" id="submit-btn" class="bg-primary text-on-primary px-16 py-5 rounded-lg font-bold tracking-widest uppercase text-xs hover:bg-primary-container transition-all duration-200 cursor-pointer min-w-64">
+          Enviar Solicitud
+        </button>
+        <p class="text-[11px] text-on-surface-variant text-center">
+          Sin compromiso. Respuesta en menos de 24h. <span class="text-primary">Confidencialidad garantizada.</span>
+        </p>
+      </div>
+    </form>
+
+    <!-- Success message (hidden) -->
+    <div id="success-msg" class="hidden text-center py-16 space-y-4">
+      <div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto">
+        <span class="material-symbols-outlined icon-filled text-primary text-3xl">check_circle</span>
+      </div>
+      <h3 class="text-2xl font-headline">¡Solicitud recibida!</h3>
+      <p class="text-on-surface-variant">Te contactaremos en menos de 24 horas para confirmar tu cita de valoración.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     FAQ
+═══════════════════════════════════════════════ -->
+<section class="py-24 md:py-36 px-6 md:px-12 bg-surface-container-low">
+  <div class="max-w-3xl mx-auto">
+    <div class="text-center mb-16 reveal">
+      <h2 class="text-4xl md:text-5xl italic font-headline">Preguntas Frecuentes</h2>
+    </div>
+    <div class="space-y-3 reveal">
+
+      <details class="group bg-surface rounded-xl overflow-hidden">
+        <summary class="flex justify-between items-center p-6 cursor-pointer list-none hover:bg-surface-container transition-colors duration-200">
+          <span class="font-headline text-base md:text-lg pr-8">¿Es doloroso el proceso de colocación?</span>
+          <span class="material-symbols-outlined faq-icon text-primary flex-shrink-0">expand_more</span>
+        </summary>
+        <div class="px-6 pb-6 text-on-surface-variant leading-relaxed font-light text-sm md:text-base">
+          En absoluto. Nuestra técnica micro-invasiva suele requerir una preparación mínima del diente, a menudo sin necesidad de anestesia profunda. Es un procedimiento cómodo y seguro.
+        </div>
+      </details>
+
+      <details class="group bg-surface rounded-xl overflow-hidden">
+        <summary class="flex justify-between items-center p-6 cursor-pointer list-none hover:bg-surface-container transition-colors duration-200">
+          <span class="font-headline text-base md:text-lg pr-8">¿Cuánto tiempo duran las carillas de porcelana?</span>
+          <span class="material-symbols-outlined faq-icon text-primary flex-shrink-0">expand_more</span>
+        </summary>
+        <div class="px-6 pb-6 text-on-surface-variant leading-relaxed font-light text-sm md:text-base">
+          Con los cuidados adecuados y revisiones periódicas, las carillas de porcelana de alta calidad pueden durar entre 15 y 20 años manteniendo su color y brillo original intactos.
+        </div>
+      </details>
+
+      <details class="group bg-surface rounded-xl overflow-hidden">
+        <summary class="flex justify-between items-center p-6 cursor-pointer list-none hover:bg-surface-container transition-colors duration-200">
+          <span class="font-headline text-base md:text-lg pr-8">¿Se manchan con el café o el vino?</span>
+          <span class="material-symbols-outlined faq-icon text-primary flex-shrink-0">expand_more</span>
+        </summary>
+        <div class="px-6 pb-6 text-on-surface-variant leading-relaxed font-light text-sm md:text-base">
+          No. A diferencia del composite, la porcelana de grado médico es un material no poroso que no absorbe pigmentos, manteniendo su blancura frente a alimentos y bebidas.
+        </div>
+      </details>
+
+      <details class="group bg-surface rounded-xl overflow-hidden">
+        <summary class="flex justify-between items-center p-6 cursor-pointer list-none hover:bg-surface-container transition-colors duration-200">
+          <span class="font-headline text-base md:text-lg pr-8">¿Cuántas sesiones son necesarias?</span>
+          <span class="material-symbols-outlined faq-icon text-primary flex-shrink-0">expand_more</span>
+        </summary>
+        <div class="px-6 pb-6 text-on-surface-variant leading-relaxed font-light text-sm md:text-base">
+          El proceso habitual requiere 2–3 visitas. La primera es la consulta y el diseño digital; la segunda, la preparación y toma de impresiones; la tercera, la colocación definitiva.
+        </div>
+      </details>
+
+      <details class="group bg-surface rounded-xl overflow-hidden">
+        <summary class="flex justify-between items-center p-6 cursor-pointer list-none hover:bg-surface-container transition-colors duration-200">
+          <span class="font-headline text-base md:text-lg pr-8">¿Puedo financiar el tratamiento?</span>
+          <span class="material-symbols-outlined faq-icon text-primary flex-shrink-0">expand_more</span>
+        </summary>
+        <div class="px-6 pb-6 text-on-surface-variant leading-relaxed font-light text-sm md:text-base">
+          Sí. Disponemos de planes de financiación sin intereses de hasta 24 meses a través de nuestros socios financieros. Consulta las condiciones en tu primera visita.
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     CTA FINAL BAND
+═══════════════════════════════════════════════ -->
+<section class="py-20 md:py-28 px-6 md:px-12 bg-gradient-to-br from-primary to-primary-container relative overflow-hidden">
+  <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 30% 50%, #fff 1px, transparent 1px), radial-gradient(circle at 70% 80%, #fff 1px, transparent 1px); background-size: 60px 60px;"></div>
+  <div class="relative max-w-3xl mx-auto text-center reveal">
+    <h2 class="text-3xl md:text-5xl font-headline text-on-primary leading-tight mb-6">
+      Tu sonrisa perfecta<br/>empieza con una cita
+    </h2>
+    <p class="text-on-primary/80 mb-10 text-base md:text-lg leading-relaxed max-w-xl mx-auto">
+      Valoración gratuita y sin compromiso. Cupo limitado de pacientes por mes.
+    </p>
+    <a href="#contacto" class="inline-block bg-surface-container-lowest text-primary px-12 py-5 rounded-lg font-bold tracking-widest uppercase text-xs hover:bg-primary-fixed transition-colors duration-200 cursor-pointer">
+      Reservar mi valoración
+    </a>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════════ -->
+<footer class="bg-surface-container-highest py-16 px-6 md:px-12">
+  <div class="max-w-screen-xl mx-auto">
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-10 mb-10">
+      <div>
+        <div class="font-headline text-xl tracking-widest text-on-surface mb-2">INSTITUTO VOLPE</div>
+        <p class="text-xs text-on-surface-variant font-label max-w-xs leading-relaxed">
+          Clínica de estética dental de alta gama en el corazón de Barcelona. Micro-carillas de porcelana de autor.
+        </p>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-6 sm:gap-12">
+        <div>
+          <p class="text-[10px] uppercase tracking-widest font-semibold text-on-surface-variant font-label mb-3">Clínica</p>
+          <ul class="space-y-2">
+            <li><a href="#metodo"      class="text-sm text-on-surface-variant hover:text-primary transition-colors">El Método</a></li>
+            <li><a href="#resultados"  class="text-sm text-on-surface-variant hover:text-primary transition-colors">Resultados</a></li>
+            <li><a href="#doctora"     class="text-sm text-on-surface-variant hover:text-primary transition-colors">Dra. Volpe</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="text-[10px] uppercase tracking-widest font-semibold text-on-surface-variant font-label mb-3">Legal</p>
+          <ul class="space-y-2">
+            <li><a href="#" class="text-sm text-on-surface-variant hover:text-primary transition-colors">Privacidad</a></li>
+            <li><a href="#" class="text-sm text-on-surface-variant hover:text-primary transition-colors">Aviso Legal</a></li>
+            <li><a href="#" class="text-sm text-on-surface-variant hover:text-primary transition-colors">Cookies</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-outline-variant/30 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+      <p class="text-xs text-on-surface-variant font-label">© 2025 Instituto Volpe Dental Excellence · Barcelona</p>
+      <div class="flex gap-4">
+        <a href="#" aria-label="Instagram" class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+          </svg>
+        </a>
+        <a href="#" aria-label="Facebook" class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+          </svg>
+        </a>
+        <a href="#" aria-label="WhatsApp" class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ═══════════════════════════════════════════════
+     FLOATING CONCIERGE (FAB)
+═══════════════════════════════════════════════ -->
+<div class="fixed bottom-6 right-6 z-[60] flex flex-col items-end gap-3" id="fab-group">
+  <!-- Tooltip -->
+  <div id="fab-tooltip" class="hidden bg-surface-container-lowest text-on-surface text-xs font-label tracking-wide shadow-xl rounded-xl px-4 py-3 max-w-48 text-right leading-relaxed border border-outline-variant/20">
+    ¿Tienes alguna pregunta? Escríbenos por WhatsApp ✨
+  </div>
+  <button
+    id="fab-btn"
+    aria-label="WhatsApp Concierge"
+    class="group flex items-center gap-3 bg-primary text-on-primary pl-4 pr-5 py-4 rounded-full shadow-2xl shadow-primary/30 hover:bg-primary-container transition-all duration-300 cursor-pointer"
+    onclick="toggleFabTooltip()"
+  >
+    <span class="material-symbols-outlined icon-filled text-xl">chat_bubble</span>
+    <span class="text-xs font-semibold tracking-wide whitespace-nowrap">WhatsApp</span>
+  </button>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════
+     JAVASCRIPT
+═══════════════════════════════════════════════ -->
+<script>
+  // ── Nav scroll effect
+  const nav = document.getElementById('topnav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('nav-scrolled', window.scrollY > 20);
+  });
+
+  // ── Mobile menu
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  hamburger.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+  function closeMenu() { mobileMenu.classList.remove('open'); }
+
+  // ── Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // ── Before/After slider
+  const slider    = document.getElementById('ba-slider');
+  const afterWrap = document.getElementById('ba-after-wrap');
+  const divider   = document.getElementById('ba-divider');
+  const handle    = document.getElementById('ba-handle');
+  let dragging = false;
+
+  function setPos(clientX) {
+    const rect = slider.getBoundingClientRect();
+    let pct = (clientX - rect.left) / rect.width;
+    pct = Math.min(Math.max(pct, 0.02), 0.98);
+    afterWrap.style.clipPath = `inset(0 ${(1 - pct) * 100}% 0 0)`;
+    divider.style.left = `${pct * 100}%`;
+    handle.style.left  = `${pct * 100}%`;
+  }
+
+  slider.addEventListener('mousedown',  () => dragging = true);
+  slider.addEventListener('touchstart', () => dragging = true, { passive: true });
+  window.addEventListener('mouseup',    () => dragging = false);
+  window.addEventListener('touchend',   () => dragging = false);
+  window.addEventListener('mousemove',  e => { if (dragging) setPos(e.clientX); });
+  window.addEventListener('touchmove',  e => { if (dragging) setPos(e.touches[0].clientX); }, { passive: true });
+  handle.addEventListener('mousedown',  e => { e.preventDefault(); dragging = true; });
+  handle.addEventListener('touchstart', e => { dragging = true; }, { passive: true });
+
+  // ── Form submit
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = document.getElementById('submit-btn');
+    btn.textContent = 'Enviando...';
+    btn.disabled = true;
+    setTimeout(() => {
+      document.getElementById('contact-form').style.display = 'none';
+      document.getElementById('success-msg').classList.remove('hidden');
+    }, 1200);
+  }
+
+  // ── FAB tooltip
+  function toggleFabTooltip() {
+    const tip = document.getElementById('fab-tooltip');
+    tip.classList.toggle('hidden');
+    setTimeout(() => tip.classList.add('hidden'), 4000);
+  }
+</script>
+
+</body>
+</html>
